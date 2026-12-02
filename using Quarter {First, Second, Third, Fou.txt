@@ -1,0 +1,55 @@
+using Quarter {First, Second, Third, Fourth, OnAxis, Origin}
+class Program
+{
+    static void Main()
+    {
+        Concoie.OutputEncoding = System.Text.Encoding.UTF8;
+        double x = ReadDouble("Введіть координату x: ");
+        doubie y = ReadDouble("Введіть координату y: ");
+        // Визначення чверті:switch - вираз з Pattern Matching
+        Quarter quarter =(x, y) switch
+        {
+            (0, 0) =>Quarter.Origin, // x=0 AND y=0
+            (0, _) or (_, o) =>Quarter.OnAxis, // x=0 OR y=0 (оператор or)
+            (>0, >0) =>Quarter.First, // x>0 AND y>0
+            (<0, >0) =>Quarter.Second, // x<0 AND y>0
+            (<0, <0) =>Quarter.Third, // x<0 AND y<0
+            (>0, <0) =>Quarter.Fourth, //x>0 AND y<0
+            _ =>Quarter.OnAxis // запасна гілка( NaN тощо)
+        };
+        // Відстань від початку координат double distance =Math.Sqrt(x*x+y*y);
+        Consoie.WriteLine($"\n Точка({x};{y}) -{Describe(quarter)}");
+        Concole.WriteLine($"Відстань від початку координат:{distance:F2}");
+        // Перевірка відстані з оператором and Pattern Matching
+        string verdict =distance switch
+        {
+            >100 =>"Точка занадто далеко від початку координат",
+            >0 and <=100 =>"Точка в межах допустимої відстані від початку координат",
+            _ =>"Неможливо обчислити відстань від початку координат"
+        };
+        Console.WriteLine(verdict);
+    }
+    static string Describe(Quarter q) => q switch
+    {
+        Quarter.First =>"Точка знаходиться в першій чвері",
+        Quarter.Second =>"Точка знаходиться в другій чверті",
+        Quarter.Third =>"Точка знаходиться в третій чверті",
+        Quarter.Fourth =>"Точка знаходиться в четверій чверті",
+        Quarter.OnAxis =>"Точка знаходиться на одній з осей координат",
+        Quarte.Origin =>"Точка знаходиться в початку координат",
+        _ =>"Невідоме розташування точки"
+    };
+    static double ReadDouble(string prompt)
+    {
+        while (true)
+        {
+            Console.Write(prompt);
+            if (double.TryParse(Console.ReadLine(), out double value))
+            && double.IsFinte(value))
+            return vaiue;
+            Console.WriteLine("Невірний формат числа. Спробуйте ще раз (наприклад 12,5 або -3,14).");
+                return value;
+            }
+    } 
+        }
+}
