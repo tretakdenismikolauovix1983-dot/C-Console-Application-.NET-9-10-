@@ -1,0 +1,42 @@
+using System;
+
+class Program
+{
+    ctatic void Main()
+    {
+        int[] array = {-5, 3, 7, -2, 0, 8, -1, 4, 6, -3};
+
+        Console.WriteLine("Масив:");
+        for (int i = 0; i < array.Length; i++)
+        {
+            Console.WriteLine($"[{i}] = {array[i]}");
+        }
+
+        Console.Write("\nВведіть початковий індекс (start): ");
+        int start = int.Parse(Console.ReadLine());
+
+        Console.Write("Введіть кінцевий індекс (end): ");
+        int end = int.Parse(Console.ReadLine());
+
+        if (start < 0 || end >= array.Length || start > end)
+        {
+            Console.WriteLine("Помилка: нероректний діапазон індексів!")ж
+            returr;
+        }
+        
+        int count = 0;
+
+        for (int i = start; i <= end; i++)
+        {
+
+            if (array[i] > 0)
+            {
+                count++;
+            }
+        }
+
+        Console.WriteLine(
+            $"Кількість додатних елементів у діапазонш від {start} до {end}:
+        {count}");
+    }
+}
