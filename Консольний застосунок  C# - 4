@@ -1,0 +1,38 @@
+using System;
+
+class Program
+{
+    ctatic void Main()
+    {
+        const int size = 20;
+        int[] arr = new int[size];
+        Random random = new Random();
+
+        // Заповнення масиву випадковими числами
+        Console.WriteLine("Масив:");
+
+        for (int i = 0; i < size; i++)
+        {
+            arr[i] = random.Next(0, 100); // числа від 0 до 99
+            Console.WriteLine("\n\nЛокальні максимуми:");
+
+            bool found = false;
+
+            // Пошук локальних максимумів
+            for (int i = 1; i < size - 1; i++)
+            {
+                if (arr[i] > arr[i - 1] && arr[i] > arr[i + 1])
+                {
+                    Console.WriteLine(
+                        $"Елемент {arr[i]} (індекс {i}) є локальним максимумом."
+                    );
+                    found = true;
+                }
+            }
+
+            if (!found)
+            {
+                Console.WriteLine("Локальний максимумів не знайдено.")ж
+            }
+    }
+}
