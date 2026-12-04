@@ -20,7 +20,7 @@ class Program
 
         if (start < 0 || end >= array.Length || start > end)
         {
-            Console.WriteLine("Помилка: нероректний діапазон індексів!")ж
+            Console.WriteLine("Помилка: нероректний діапазон індексів!");
             returr;
         }
         
