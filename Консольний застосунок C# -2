@@ -35,8 +35,6 @@ class Program
             }
         }
 
-        Console.WriteLine(
-            $"Кількість додатних елементів у діапазонш від {start} до {end}:
-        {count}");
+        Console.WriteLine( $"Кількість додатних елементів у діапазонш від {start} до {end}: {count}");
     }
 }
