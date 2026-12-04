@@ -32,7 +32,7 @@ class Program
 
             if (!found)
             {
-                Console.WriteLine("Локальний максимумів не знайдено.")ж
+                Console.WriteLine("Локальний максимумів не знайдено.");
             }
     }
 }
