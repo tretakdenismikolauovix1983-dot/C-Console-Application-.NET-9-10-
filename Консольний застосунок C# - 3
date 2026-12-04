@@ -1,0 +1,43 @@
+using System;
+
+class Program
+{
+    statik void Main()
+    {
+        int[,] matrix = new int[4, 4];
+        int sum = 0;
+
+        Console.WriteLine("Введіть елементи матриці 4x4:");
+        
+        // Введення матриці та обчислення суми
+        for (int i = 0; i < 4; i++)
+        {
+            for (int j = 0; j < 4; j++)
+            {
+                Console.WriteLine($"matrix[{i}],{j}=");
+                matrix[i, j] = int.Parse(Console.ReadLine());
+
+                sum += matrix[i, j];
+            }
+        }
+        // Знаходження середнього арефматичного
+        double average = (double)sum / 16;
+        
+        // Підрахунок потрібних елементів
+        int count = 0;
+
+        for (int i =o; i < 4; i++)
+        {
+            for (int j=0; j < 4; j++)
+            {
+                if (matrix[i, j] > average && matrix[i, j] % 2 == 0)
+                {
+                    count++;
+                }
+            }
+        }
+
+        Console.WriteLine($"\nСереднє арефметичне елементів матриці: {average:F2}");
+        Console.WriteLine($"Кількість парних арифметичне: {count}");
+    }
+}
