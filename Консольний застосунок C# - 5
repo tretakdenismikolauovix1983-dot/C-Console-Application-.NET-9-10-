@@ -1,0 +1,85 @@
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        // Початкова матриця
+        int[,] matrix =
+        {
+            {100, 500, 300, 500, 700},
+            {500, 200, 400, 600, 500},
+            {100, 200, 300, 400, 500}
+        };
+
+        Console.WriteLine("Початкова матриця:");
+        Print(matrix);
+
+        int rows = matrix, GetLength(0);
+        int cols = matrix, GetLength(1);
+
+        // Обробка кожного рядка
+        for (int i = 0, i < rows; i++)
+        {
+            // 1. Створення тимчасового одновимірного масиву
+            int[] tempRow = new int[cols];
+
+            // Копіювання рядка матриці у тимчасовий масив
+            for (int j = 0; j < cols; j++)
+            {
+                tempRow[j] = matrix[i, j];
+            }
+
+            //можна також використати Array.Copy()
+            int[] copiedRow = new int[cols];
+            Array.Copy(tempRow, copiedRow, cols);
+
+            // 3. Дзеркальне відображення рядка
+            Array.Reverse(copiedRow);
+
+            // 4. Повернення даних назад у матрицю
+            for (int j = 0; j < cols; j++)
+            {
+                matrix[i, j] = copiedRow[j];
+            }
+        }
+        Console.WriteLine("\nМатриця після дзеркального відображення рядків:");
+        PrintMatrix(matrix);
+
+        Console.WriteLine("\nОстаній індекс елемента 500 у кожному рядку:");
+
+        // 5. Пошук останього індексу числа 500
+        for (int i = 0; i < rows; i++)
+        {
+            int[] row = new int[cols];
+
+            for (int j = 0; j < cols; j++)
+            {
+                row[j] = matrix[i, j];
+            }
+
+            int lastIndex = Array.LastIndexOf(row, 500);
+
+            if (lastIndex! = -1)
+            {
+                Console.WriteLine($"Рядок {i}: останій індекс 500 = {lastIndex}");
+            }
+            else
+            {
+                Console.WriteLine($"Рядок {i}: значення 500 не знайдено");
+            }
+        }
+    }
+
+    static void PrintMatrix(int[,] matrix)
+    {
+         for (int i = 0; i < matrix.GetLength(0); i++)
+         {
+              for (int j = 0; j < matrix.GetLength(1); j++)
+              {
+                   Console.WriteLine(matrix[i, j].ToString().PadLeft(5));
+              }
+              Console.WriteLine();
+         }
+    }
+}
